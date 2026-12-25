@@ -2123,8 +2123,9 @@ numeric rowvector beta_bounds_ryfinite_cbar_eq0(
 	if (dev_bounds != (.a, .b)) {
 		dev_bounds = (min((dev_bounds_1, dev_bounds_2)), max((dev_bounds_1, dev_bounds_2)))
 	
-		lower = dev_bounds[1] + s.beta_med
-		upper = dev_bounds[2] + s.beta_med
+		// dev = beta_med - beta, as for cbar > 0, and its range is not symmetric
+		lower = s.beta_med - dev_bounds[2]
+		upper = s.beta_med - dev_bounds[1]
 		
 		return((lower, upper))
 		
